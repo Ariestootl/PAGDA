@@ -1,0 +1,22 @@
+
+#ignore the following files
+
+*.png
+*.jpg
+*.pkl
+*.jpeg
+*.tqlite
+*.csv
+*.pt
+*.pth
+*.tiff
+
+#ignore the following folders
+
+# Baybayin_new/
+# Baybayin_Nogra_other/
+data/
+
+
+FSL/
+FSL_new/
