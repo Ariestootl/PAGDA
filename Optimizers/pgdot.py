@@ -1,5 +1,6 @@
 #PGDOT [Guo et. al., (2022 or 2024)]
 
+import torch
 from __future__ import annotations
 from typing import Iterable, Callable
 import random
