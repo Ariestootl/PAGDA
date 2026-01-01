@@ -62,7 +62,6 @@ For these following parameters:
 | Parameter | Default | Description |
 | :--- | :--- | :--- | 
 | `gamma` | `5` | *refer to [Jin et al. (2017)](http://proceedings.mlr.press/v70/jin17a/jin17a.pdf)* |
-
 | `s` | `1e-4` | *refer to [Jin et al. (2017)](http://proceedings.mlr.press/v70/jin17a/jin17a.pdf)* |
 
 #### Non uniform perturbation parameters (for PAGDAv2)
