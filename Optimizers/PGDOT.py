@@ -1,10 +1,10 @@
 #PGDOT [Guo et. al., (2022 or 2024)]
 
-import torch
+
 from __future__ import annotations
 from typing import Iterable, Callable
 import random
-
+import torch
 
 class PGDOT(torch.optim.Optimizer):
     """ Perturbed Gradient Descent Adapted to Occupation Time algorithm.
