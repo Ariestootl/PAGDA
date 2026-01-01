@@ -257,5 +257,5 @@ class PAGDAv2(torch.optim.Optimizer):
             self.state["buffer"][idx] = torch.cat(
                 (self.state["buffer"][idx], p.clone().detach().reshape(-1).unsqueeze(0)), dim=0)[-self.t_count-1:]
             
-        return y_loss, loss_value, step_size, denom
+        return y_loss, loss_value, step_size, torch.norm(m).item()
         # return loss_value
