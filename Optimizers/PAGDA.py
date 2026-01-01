@@ -220,5 +220,5 @@ class PAGDA(torch.optim.Optimizer):
             self.state["v"][idx] = v
 
         self.state["step"] += 1
-        return y_loss, loss_value, step_size, denom
-        # return loss_value
+        # return y_loss, loss_value, step_size, denom
+        return loss_value
