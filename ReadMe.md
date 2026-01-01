@@ -58,11 +58,16 @@ These parameters control **when** and **how** the optimizer perturbs the weights
 | `rseed` | `42` | **Random Seed.** Fixes the seed for noise generation to ensure reproducibility. |
 
 For these following parameters:
-#### Negative Curvature Exploitation (NCE) parameters: 
-| `gamma` | `5` | *refer to
-| `s` | `1e-4` | *[Jin et al. (2017)](http://proceedings.mlr.press/v70/jin17a/jin17a.pdf)* |
+#### Negative Curvature Exploitation (NCE) parameters:
+| Parameter | Default | Description |
+| :--- | :--- | :--- | 
+| `gamma` | `5` | *refer to [Jin et al. (2017)](http://proceedings.mlr.press/v70/jin17a/jin17a.pdf)* |
+
+| `s` | `1e-4` | *refer to [Jin et al. (2017)](http://proceedings.mlr.press/v70/jin17a/jin17a.pdf)* |
 
 #### Non uniform perturbation parameters (for PAGDAv2)
+| Parameter | Default | Description |
+| :--- | :--- | :--- |
 | `t_count` | `100` | *refer to [Guo et al. (2024)](https://doi.org/10.1016/j.jcmds.2024.100090)* |
 | `h` | `0.04` | *refer to [Guo et al. (2024)](https://doi.org/10.1016/j.jcmds.2024.100090)* |
 | `alpha` | `5.0` | *refer to [Guo et al. (2024)](https://doi.org/10.1016/j.jcmds.2024.100090)* |
