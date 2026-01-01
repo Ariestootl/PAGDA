@@ -31,4 +31,4 @@ This repository contains two versions of the PAGDA optimizer, distinguished by t
 2.  **PAGDAv2**
     * An extended version that provides a user-configurable option for the perturbation type.
     * **Option A:** Uniform perturbation (Jin et al., 2017).
-    * **Option B:** **Non-uniform perturbation**, based on the anisotropic noise addition strategies proposed by [Guo et al. (2024)](https://doi.org/10.1016/j.jcmds.2024.100090).
+    * **Option B:** **Non-uniform perturbation**, proposed by [Guo et al. (2024)](https://doi.org/10.1016/j.jcmds.2024.100090).
