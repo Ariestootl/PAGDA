@@ -13,7 +13,7 @@ This combination allows PAGDA to escape saddle points efficiently (via perturbat
 | Feature | PAGD (Jin et al. 2018) | PAGDA (Ours) |
 | :--- | :---: | :---: |
 | **Momentum** | Nesterov | Nesterov |
-| **Escaping Saddle Points** | Random Perturbation | Random Perturbation |
+| **Escaping Saddle Points** | Uniform Perturbation | Uniform Perturbation |
 | **Learning Rate** | Fixed / Manual Decay | **Adaptive (RMSprop/AMSGrad style)** |
 
 
