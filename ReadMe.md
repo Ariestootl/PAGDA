@@ -59,13 +59,13 @@ These parameters control **when** and **how** the optimizer perturbs the weights
 
 For these following parameters:
 #### Negative Curvature Exploitation (NCE) parameters: 
-| `gamma` | `5` | 
-| `s` | `1e-4` | 
+| `gamma` | `5` | *refer to
+| `s` | `1e-4` | *[Jin et al. (2017)](http://proceedings.mlr.press/v70/jin17a/jin17a.pdf)* |
 
 #### Non uniform perturbation parameters (for PAGDAv2)
-| `t_count` | `100` | 
-| `h` | `0.04` | 
-| `alpha` | `5.0` | 
+| `t_count` | `100` | *refer to [Guo et al. (2024)](https://doi.org/10.1016/j.jcmds.2024.100090)* |
+| `h` | `0.04` | *refer to [Guo et al. (2024)](https://doi.org/10.1016/j.jcmds.2024.100090)* |
+| `alpha` | `5.0` | *refer to [Guo et al. (2024)](https://doi.org/10.1016/j.jcmds.2024.100090)* |
 
 ### 3. Algorithm Feature Flags (Booleans)
 These flags enable or disable specific components of the hybrid algorithm.
