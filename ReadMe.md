@@ -32,3 +32,68 @@ This repository contains two versions of the PAGDA optimizer, distinguished by t
     * An extended version that provides a user-configurable option for the perturbation type.
     * **Option A:** Uniform perturbation (Jin et al., 2017).
     * **Option B:** **Non-uniform perturbation**, proposed by [Guo et al. (2024)](https://doi.org/10.1016/j.jcmds.2024.100090).
+
+## ⚙️ Hyperparameters & Configuration
+
+The `PAGDA` optimizer exposes several hyperparameters to control the interaction between Nesterov acceleration, adaptive learning rates, and the saddle-point escape mechanism.
+
+### 1. Standard Optimization Parameters
+These parameters behave similarly to standard optimizers like `Adam` or `RMSprop`.
+
+| Parameter | Default | Description |
+| :--- | :--- | :--- |
+| `lr` | `1e-4` | **Learning Rate.** The step size for the optimization updates. |
+| `betas` | `(0.9, 0.999)` | **Coefficients.** Used for computing running averages of first and second order moments respectively (same as Adam). |
+| `eps` | `1e-8` | **Epsilon.** A small term added to the denominator to improve numerical stability. |
+| `weight_decay` | `0.0` | **L2 Penalty.** Adds a weight decay term to the loss function which might help with overfitting issues. |
+
+### 2. Perturbation & Saddle Escape Mechanism
+These parameters control **when** and **how** the optimizer perturbs the weights to escape saddle points (based on *Jin et al., 2018* and *Guo et al. (2024)*).
+
+| Parameter | Default | Description |
+| :--- | :--- | :--- |
+| `g_thres` | `0.1` | **Gradient Threshold.** If the gradient norm drops below this value, the optimizer considers itself "stuck" and prepares to perturb. |
+| `t_thres` | `10` | **Time Threshold.** The number of iterations the gradient must remain small before a perturbation is triggered. |
+| `pert_norm` | `0.02` | **Perturbation Radius.** Controls the magnitude/radius of the noise added to the weights. |
+| `rseed` | `42` | **Random Seed.** Fixes the seed for noise generation to ensure reproducibility. |
+
+For these following parameters:
+#### Negative Curvature Exploitation (NCE) parameters: 
+| `gamma` | `5` | 
+| `s` | `1e-4` | 
+
+#### Non uniform perturbation parameters (for PAGDAv2)
+| `t_count` | `100` | 
+| `h` | `0.04` | 
+| `alpha` | `5.0` | 
+
+### 3. Algorithm Feature Flags (Booleans)
+These flags enable or disable specific components of the hybrid algorithm.
+
+| Flag | Default | Description |
+| :--- | :--- | :--- |
+| `asme` | `True` | **Auxiliary Second Moment Estimate.** Enables the AMSGrad-style "max" memory to ensure non-increasing learning rates. |
+| `nce` | `True` | **Negative Curvature Exploitation.** Enables NCE feature. |
+| `alr` | `True` | **Adaptive Learning Rate.** Toggles the RMSprop-style adaptive elementwise scaling. |
+| `bias_correction_decay` | `False` | Enables bias correction for the second moment estimate (similar to Adam). |
+| `bias_correction_momentum`| `False` | Enables bias correction for the first moment estimate. |
+| `ot` | `False` | **Optimization Type.** Specifies if the type of perturbation to be used is non-uniform. |
+
+---
+
+<!-- ## 💡 Usage & Tuning Guide
+
+Because `PAGDA` combines multiple mechanisms, random tuning can lead to instability. Follow this guide for effective use:
+
+**1. Start with the Basics (`lr`, `betas`)**
+Treat `lr` as your primary knob. Since `PAGDA` uses adaptive learning rates (`alr=True`), you can generally use similar learning rates to Adam (e.g., `1e-3` or `1e-4`).
+
+**2. Tuning the Escape Mechanism**
+If your loss curve flatlines (stuck in a saddle point) but never jumps down:
+* **Increase `g_thres`:** The optimizer might not think the gradient is "small enough" to trigger an escape. Raising this (e.g., to `0.2`) makes it more sensitive to saddle points.
+* **Decrease `t_thres`:** Tells the optimizer to wait fewer iterations before attempting an escape.
+
+**3. Handling Divergence (Loss explodes)**
+If the loss spikes massively and doesn't recover:
+* **Check `pert_norm` & `gamma`:** The perturbation might be too violent. Reduce `pert_norm` (e.g., to `0.01`) or `gamma` to make the kick softer.
+* **Enable `asme`:** Ensure `asme=True`. This stabilizes the adaptive learning rate by preventing it from growing too large in volatile landscapes. -->
