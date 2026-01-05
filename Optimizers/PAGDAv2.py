@@ -38,7 +38,6 @@ class PAGDAv2(torch.optim.Optimizer):
             alr: bool = True,
             bias_correction_decay: bool = False,
             bias_correction_momentum: bool = False,
-            pert_uniform_author: bool = False,
             ot: bool = False
     ) -> None:
         self.lr = lr
@@ -58,7 +57,6 @@ class PAGDAv2(torch.optim.Optimizer):
         self.alr = alr
         self.bias_correction_decay = bias_correction_decay
         self.bias_correction_momentum = bias_correction_momentum
-        self.pert_uniform_author = pert_uniform_author
         self.ot = ot
         defaults = {}
         super(PAGDAv2, self).__init__(params, defaults)
@@ -203,10 +201,7 @@ class PAGDAv2(torch.optim.Optimizer):
                         p.data.add_(pert.reshape(p.data.shape))
                 else:
                   ### ==== Uniform Perturbation ==== ###
-                  if self.pert_uniform_author:
-                    pert = torch.tensor(self.perturbation_ball(torch.numel(p.data), self.pert_norm)).to(self.device)
-                  else:
-                     pert = self.pert_norm * (torch.rand(1, device=self.device) ** (1 / self.d)) * torch.randn(self.d).to(device=self.device)
+                  pert = torch.tensor(self.perturbation_ball(torch.numel(p.data), self.pert_norm)).to(self.device)
                   p.data.add_(pert.reshape(p.data.shape))
                    
 
