@@ -201,7 +201,10 @@ class PAGDAv2(torch.optim.Optimizer):
                         p.data.add_(pert.reshape(p.data.shape))
                 else:
                   ### ==== Uniform Perturbation ==== ###
-                  pert = torch.tensor(self.perturbation_ball(torch.numel(p.data), self.pert_norm)).to(self.device)
+                  if self.pert_guo:
+                    pert = self.pert_norm * (torch.rand(1, device=self.device) ** (1 / self.d)) * torch.randn(self.d).to(device=self.device)
+                  else:
+                     pert = torch.tensor(self.perturbation_ball(torch.numel(p.data), self.pert_norm)).to(self.device)
                   p.data.add_(pert.reshape(p.data.shape))
                    
 
