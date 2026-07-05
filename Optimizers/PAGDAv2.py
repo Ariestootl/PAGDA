@@ -10,7 +10,7 @@ class PAGDAv2(torch.optim.Optimizer):
     algorithm
 
     Notes
-    _________
+    __________________________________
 
     See [...] for algorithm details.
 
