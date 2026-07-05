@@ -7,14 +7,16 @@ import numpy as np
 class PAGDAv2(torch.optim.Optimizer):
     """
     Name: Perturbed Accelerated Gradient Descent Method with Adaptive Learning Rate (PAGDA)
-    Coded by: Jose Aries E. De Los Santos
-    Master of Science in Applied Mathematics
+    algorithm
+
+    Notes
+    _________
+
+    See [...] for algorithm details.
+
+    De Los Santos, J. A. E., Mendoza, R. G., & Mohammad, R. Z. (2024). Perturbed Accelerated Gradient Descent Method with Adaptive Learning Rate (PAGDA) 
     Insitute of Mathematics, College of Science
     University of the Philippines Diliman
-
-    Thesis Supervisors:
-    1.) Renier G. Mendoza, Dr.rer.nat.
-    2.) Rhudaina Z. Mohammad, Ph.D.
     """
 
     def __init__(
