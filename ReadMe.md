@@ -61,8 +61,8 @@ For these following parameters:
 #### Negative Curvature Exploitation (NCE) parameters:
 | Parameter | Default | Description |
 | :--- | :--- | :--- | 
-| `gamma` | `5` | *refer to [Jin et al. (2017)](http://proceedings.mlr.press/v70/jin17a/jin17a.pdf)* |
-| `s` | `1e-4` | *refer to [Jin et al. (2017)](http://proceedings.mlr.press/v70/jin17a/jin17a.pdf)* |
+| `gamma` | `5` | *refer to [Jin et al. (2018)](https://proceedings.mlr.press/v75/jin18a/jin18a.pdf)* |
+| `s` | `1e-4` | *refer to [Jin et al. (2018)](https://proceedings.mlr.press/v75/jin18a/jin18a.pdf)* |
 
 #### Non uniform perturbation parameters (for PAGDAv2)
 | Parameter | Default | Description |
