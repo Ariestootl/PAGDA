@@ -6,6 +6,16 @@
 
 ⚠️ **A Note on Complexity:** While the concept is simple, the implementation is not. The algorithm introduces several new hyperparameters compared to standard optimizers. Tuning these parameters is non-trivial and may require careful experimentation.
 
+## 👥 About the Researchers
+This research is being developed and conducted by:
+
+*   **De Los Santos, Jose Aries E.**
+*   **Mendoza, Renier G.**
+*   **Mohammad, Rhudaina Z.**
+
+**Numerical Analysis and Scientific Computing Group**  
+Institute of Mathematics, College of Science, University of the Philippines Diliman
+
 ### Key Innovations
 While PAGD relies on a fixed scalar step size, PAGDA incorporates the adaptive learning rate properties of **RMSprop** and **AMSGrad**. Specifically, it utilizes:
 * The **adaptive learning rate mechanism** characteristic of RMSprop.
