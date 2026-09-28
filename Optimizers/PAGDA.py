@@ -24,6 +24,7 @@ class PAGDA(torch.optim.Optimizer):
             params:  Iterable[torch.Tensor] | Iterable[dict],
             lr: float = 0.0001,
             betas: tuple[Union[float, torch.Tensor], Union[float, torch.Tensor]] = (0.9, 0.999),
+            s: float = 1e-4,
             eps: float = 1e-05,
             gamma: float = 5,
             t_thres: int = 10,
@@ -38,6 +39,7 @@ class PAGDA(torch.optim.Optimizer):
     ) -> None:
         self.lr = lr
         self.betas = betas
+        self.s = s
         self.eps = eps
         self.gamma = gamma
         self.t_thres = t_thres
