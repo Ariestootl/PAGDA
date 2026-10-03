@@ -10,15 +10,14 @@ class PAGDA(torch.optim.Optimizer):
     algorithm
 
     Notes
-    _________
+    __________________________________
 
     See [...] for algorithm details.
 
     De Los Santos, J. A. E., Mendoza, R. G., & Mohammad, R. Z. (2024). Perturbed Accelerated Gradient Descent Method with Adaptive Learning Rate (PAGDA) 
-    Insitute of Mathematics, College of Science
-    University of the Philippines Diliman
+    Insitute of Mathematics, College of Science, University of the Philippines Diliman
     """
-
+    
     def __init__(
             self,
             params:  Iterable[torch.Tensor] | Iterable[dict],
@@ -174,7 +173,11 @@ class PAGDA(torch.optim.Optimizer):
             if self.pert_norm != 0:
               if torch.norm(p.grad.data) < self.g_thres and self.state["step"] - t_noise > self.t_thres:
                 t_noise = self.state["step"]; self.state["t_noise"] = t_noise;
-                pert = torch.tensor(self.perturbation_ball(torch.numel(p.data), self.pert_norm)).to(device=self.device)
+                pert = torch.tensor(
+                   self.perturbation_ball(torch.numel(p.data), self.pert_norm),
+                   dtype=p.data.dtype,
+                   device=p.data.device,
+                   )
                 p.data.add_(pert.reshape(p.data.shape))
             
             if self.bias_correction_momentum:
