@@ -17,10 +17,10 @@ class VGG(torch.nn.Module):
         self.classifier = nn.Sequential(
             torch.nn.Linear(in_features=64*3*3,
                             out_features=256),
-            torch.nn.GELU(),
+            torch.nn.ReLU(),
             nn.Linear(in_features=256,
                       out_features=256),
-            torch.nn.GELU(),
+            torch.nn.ReLU(),
             nn.Linear(in_features=256,
                       out_features=output_shape)
         )
@@ -40,7 +40,7 @@ class VGG(torch.nn.Module):
 
                 Mylayers += [nn.Conv2d(self.input_shape, output_channels, 
                                      kernel_size=(3,3), stride=(1,1), padding=(1,1)),
-                                     torch.nn.GELU(approximate='tanh')]
+                                     torch.nn.ReLU(inplace=True)]
                 self.input_shape = k
             elif k == "MaxPool":
                 Mylayers += [nn.MaxPool2d(kernel_size=(2,2))]

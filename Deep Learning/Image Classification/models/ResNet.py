@@ -6,13 +6,18 @@ class Block(nn.Module):
 
     expansion: int = 2
 
-    def __init__(self, input, output, identity_downsample=None, stride=(1,1), dropout: float = 0.1):
+    def __init__(self, 
+                 input, 
+                 output, 
+                 identity_downsample=None,
+                 stride=(1,1), 
+                 dropout: float = 0.1):
         super(Block, self).__init__()
         self.conv1 = nn.Conv2d(input, output, kernel_size=(3,3), stride=(1,1), padding=(1,1))
         self.bn1 = nn.BatchNorm2d(output)
         self.conv2 = nn.Conv2d(output,output*self.expansion, kernel_size=(3,3), stride=stride, padding=(1,1))
         self.bn2 = nn.BatchNorm2d(output*self.expansion)
-        self.relu = nn.ReLU()
+        self.act = torch.nn.GELU()
         self.identity_downsample = identity_downsample
         self.dropout = torch.nn.Dropout(p=dropout)
     
@@ -21,7 +26,7 @@ class Block(nn.Module):
 
         x = self.conv1(x)
         x = self.bn1(x)
-        x = self.relu(x)
+        x = self.act(x)
         x = self.conv2(x)
         x = self.bn2(x)
         x = self.dropout(x)
@@ -30,7 +35,7 @@ class Block(nn.Module):
             identity = self.identity_downsample(identity)
             
         x = x + identity
-        x = self.relu(x)
+        x = self.act(x)
         return x
     
 class ResNet(nn.Module):
@@ -39,7 +44,7 @@ class ResNet(nn.Module):
         self.input = 16
         self.conv1 = nn.Conv2d(input_shape, 16, kernel_size=(3,3), stride=1, padding=1)
         self.bn1 = nn.BatchNorm2d(16)
-        self.relu = nn.ReLU()
+        self.act = torch.nn.GELU()
         self.maxpool = nn.MaxPool2d(kernel_size=(2,2), stride=1, padding=1)
 
         self.layer1 = self.create_layers(block, layers[0], output=16, stride=1)
@@ -55,7 +60,7 @@ class ResNet(nn.Module):
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         x = self.conv1(x)
         x = self.bn1(x)
-        x = self.relu(x)
+        x = self.act(x)
         x = self.maxpool(x)
         x = self.layer1(x)
         x = self.layer2(x)
