@@ -8,7 +8,7 @@ from sklearn.metrics import f1_score, precision_score, recall_score
 def load_checkpoint(checkpoint_path, model, device: torch.device, inc_scores: bool = False):
     if os.path.exists(checkpoint_path):
         print(f"Loading checkpoint from {checkpoint_path}...")
-        checkpoint = torch.load(checkpoint_path, weights_only=False)
+        checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
         print("Checkpoint loaded successfully.")
         
         model.load_state_dict(checkpoint['model_state_dict'])
@@ -35,27 +35,30 @@ def calculate_accuracy(y_true, y_pred):
   return accuracy
 
 
-def initials(data: dict,
-             add: bool,
-             initial_train_loss: float,
-             initial_test_loss: float,
-             initial_train_accu: float,
-             initial_test_accu: float):
-    for i in range(1,13):
-        results_dict = data["results"]
-        if add == True:
-            results_dict["train_loss"].insert(0, initial_train_loss)
-            results_dict["test_loss"].insert(0, initial_test_loss)
-            results_dict["train_accu"].insert(0, initial_train_accu)
-            results_dict["test_accu"].insert(0, initial_test_accu)
-        else:
-            if "train_loss" in results_dict and results_dict["train_loss"]:
-                del results_dict["train_loss"][0]
-            elif "test_loss" in results_dict and results_dict["test_loss"]:
-                del results_dict["test_loss"][0]
-        # print(list(results_dict.values())[0])
-        first_key = list(results_dict.keys())[0]
-        print(f"Key: {first_key}, Value: {results_dict[first_key]}")
+def add_initials(
+    loaded_data: dict,
+    initial_train_loss: float,
+    initial_test_loss: float,
+    initial_train_accu: float,
+    initial_test_accu: float,
+    add_loss: bool = True,
+    add_accu: bool = True,
+):
+    for name, data in loaded_data.items():
+        results = data["results"]
+
+        if add_loss:
+            results["train_loss"].insert(0, initial_train_loss)
+            results["test_loss"].insert(0, initial_test_loss)
+
+        if add_accu:
+            results["train_accu"].insert(0, initial_train_accu)
+            results["test_accu"].insert(0, initial_test_accu)
+
+        print(
+            f"{name:<10} | Loss len: {len(results['train_loss'])} | Acc len: {len(results['train_accu'])}"
+        )
+
 
 
 def calculate_metric(y_true, y_pred, average="weighted"): ##--> Choose 'micro', 'macro', or 'weighted'
@@ -73,10 +76,6 @@ def calculate_metric(y_true, y_pred, average="weighted"): ##--> Choose 'micro', 
     recall = recall_score(y_true, y_pred, average=average)
     
     return f1, precision, recall
-
-
-
-import torch
 
 def infer(data_loader: torch.utils.data.DataLoader,
           model: torch.nn.Module,
@@ -112,6 +111,21 @@ def infer(data_loader: torch.utils.data.DataLoader,
 
     model.cpu()
     return test_targets_tensor, y_preds, y_probs
+
+def make_predictions(
+    model: torch.nn.Module,
+    data: list,
+    device: torch.device
+    ):
+  pred_probs = [];
+  model.eval()
+  with torch.inference_mode():
+    for sample in data:
+      sample = torch.unsqueeze(sample, dim=0).to(device)
+      pred_logit = model(sample)
+      pred_prob = torch.softmax(pred_logit.squeeze(), dim=0)
+      pred_probs.append(pred_prob.cpu())
+  return torch.stack(pred_probs)
 
 
 # def infer(data_loader, model, device):
