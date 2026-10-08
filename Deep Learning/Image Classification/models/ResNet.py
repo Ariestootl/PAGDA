@@ -17,7 +17,7 @@ class Block(nn.Module):
         self.bn1 = nn.BatchNorm2d(output)
         self.conv2 = nn.Conv2d(output,output*self.expansion, kernel_size=(3,3), stride=stride, padding=(1,1))
         self.bn2 = nn.BatchNorm2d(output*self.expansion)
-        self.act = torch.nn.GELU()
+        self.act = torch.nn.ReLU()
         self.identity_downsample = identity_downsample
         self.dropout = torch.nn.Dropout(p=dropout)
     
@@ -44,7 +44,7 @@ class ResNet(nn.Module):
         self.input = 16
         self.conv1 = nn.Conv2d(input_shape, 16, kernel_size=(3,3), stride=1, padding=1)
         self.bn1 = nn.BatchNorm2d(16)
-        self.act = torch.nn.GELU()
+        self.act = torch.nn.ReLU()
         self.maxpool = nn.MaxPool2d(kernel_size=(2,2), stride=1, padding=1)
 
         self.layer1 = self.create_layers(block, layers[0], output=16, stride=1)
