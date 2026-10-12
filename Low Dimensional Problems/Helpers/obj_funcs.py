@@ -125,3 +125,144 @@ def nonconf(t, saddle_only=False):
        return x**2 - y**2 
     else:
         return x**2 - y**2 + 0.1 * (x**4 + y**4)
+
+
+### Octopus Function
+
+'''
+Objective Function code from: https://github.com/rafflesintown/escape-saddle-points-2pt/blob/main/my_f_utils.py
+Ren, Z., Tang, Y., & Li, N. (2022). Escaping saddle points in zeroth-order optimization: the power of two-point estimators.
+In arXiv [math.OC]. http://arxiv.org/abs/2209.13555
+'''
+
+# Define constants
+tau = np.exp(1)
+L = np.exp(1)
+# L = 1
+k = 1  # Example value for k
+# nu = -4 * L * tau**2 + 4 * L * tau**2  # Example value for nu
+
+# Anti-derivative of p
+def anti_der_p(xi):
+    c0 = -2. * k * tau
+    c1 = -2. * k
+    S = (-4. * L * tau - (-2.*k * tau))/ (tau)
+    c2 = (3 * S - 2. * L - 2. *(-2. * k))/(tau)
+    c3 = - (2. * S - 2. * L - (-2. * k))/(tau)**2
+    delta_x = (xi - tau)
+    return c0*delta_x + c1 * delta_x**2/2. + c2 * delta_x**3/3. + c3 * delta_x**4/4.
+
+# Functions g1, g2, and g
+def g1(xi):
+    return anti_der_p(xi) - anti_der_p(tau) - k * tau**2
+
+def g2(xi):
+    ratio1 = (10. * (L + k) *(xi - 2. * tau)**3)/tau**3
+    ratio2 = (15. * (L + k) * (xi - 2*tau)**4)/tau**4
+    ratio3 = (6. * (L + k) * (xi - 2*tau)**5)/tau**5
+    return -k - ratio1 - ratio2 - ratio3
+
+def g(xi1, xi2):
+    return g1(xi1) + g2(xi1) * xi2**2
+
+# Objective function
+# def du(x):
+#     x_abs = torch.abs(x)
+#     i_first = len(x)
+#     f_x = torch.tensor(0.0)
+#     nu = -g1(2 * tau) + 4*L * tau**2
+
+#     for i in range(len(x)):
+#         if x_abs[i] <= 2 * tau:
+#             i_first = i
+#             break
+
+#     for j in range(i_first):  # this is done in all cases
+#         if x[j] >= 0:
+#             f_x += L * (x[j] - 4.0 * tau)**2
+#         else:
+#             f_x += L * (x[j] + 4.0 * tau)**2
+
+#     if i_first < len(x):
+#         if x_abs[i_first] <= tau:  # case 1
+#             f_x -= k * x[i_first]**2
+#             for j in range(i_first+1, len(x)):
+#                 f_x += L * x[j]**2
+#         elif tau <= x_abs[i_first] <= 2*tau:  # case 2
+#             if x[i_first] >= 0:
+#                 if i_first + 1 < len(x):
+#                     f_x += g(x[i_first], x[i_first+1])
+#                 else:
+#                     f_x += g(x[i_first], torch.tensor(0.0))
+#             else:
+#                 if i_first + 1 < len(x):
+#                     f_x += g(-x[i_first], x[i_first + 1])
+#                 else:
+#                     f_x += g(-x[i_first], torch.tensor(0.0))
+#             for j in range(i_first+2, len(x)):
+#                 f_x += L * x[j]**2
+#     elif i_first == len(x)-1:
+#         if x_abs[i_first] <= tau:  # case 1
+#             f_x -= k * x[i_first]**2
+#         elif tau <= x_abs[i_first] <= 2*tau:  # case 2
+#             if x[i_first] >= 0:
+#                 f_x += g1(x[i_first])
+#             else:
+#                 f_x += g1(-x[i_first])
+#     f_x -= i_first * nu
+#     return f_x
+
+def du(x):
+    x_abs = torch.abs(x)
+    d = len(x)
+    f_x = torch.tensor(0.0, device=x.device)
+    nu = -g1(2 * tau) + 4 * L * tau**2
+
+    # Find the first i such that |x[i]| <= 2τ
+    for i_first in range(d):
+        if x_abs[i_first] <= 2 * tau:
+            break
+    else:
+        i_first = d  # all entries are in the funnel region
+
+    # Funnel region before i_first
+    for j in range(i_first):
+        sign = 1.0 if x[j] >= 0 else -1.0
+        f_x += L * (x[j] - 4.0 * tau * sign)**2
+
+    # Handle the transition region (i_first)
+    if i_first < d:
+        xi = x[i_first]
+        xi_abs = x_abs[i_first]
+
+        if xi_abs <= tau:
+            # Case 1: saddle region
+            f_x -= k * xi**2
+            for j in range(i_first + 1, d):
+                f_x += L * x[j]**2
+
+        elif tau < xi_abs <= 2 * tau:
+            # Case 2: transition region
+            x_next = x[i_first + 1] if i_first + 1 < d else torch.tensor(0.0, device=x.device)
+            if xi >= 0:
+                f_x += g(xi, x_next)
+            else:
+                f_x += g(-xi, x_next)
+
+            for j in range(i_first + 2, d):
+                f_x += L * x[j]**2
+
+    # Case: i_first == d-1 and xi_abs <= 2τ
+    elif i_first == d:
+        pass  # all in the funnel region — no transition or saddle
+    elif i_first == d - 1:
+        xi = x[i_first]
+        xi_abs = x_abs[i_first]
+        if xi_abs <= tau:
+            f_x -= k * xi**2
+        elif tau < xi_abs <= 2 * tau:
+            f_x += g1(xi.abs())
+
+    # Final offset
+    f_x -= i_first * nu
+    return f_x
