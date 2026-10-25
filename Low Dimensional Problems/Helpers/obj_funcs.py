@@ -64,21 +64,27 @@ def obj(a, b, w, l, s, omega=3.2, s0=3):
     return torch.mean((y_hat - y_star) ** 2)
 
 
-##Regularized Quadratic Function
-# Define function to minimize (including N and power for L10 norm)
-def f1(x : torch.tensor,
-       b_list = torch.tensor(np.random.multivariate_normal(mean=np.zeros(2), cov=np.diag([0.1, 0.001]), size=10), dtype=torch.float32),
-       H = torch.tensor(np.diag([1, -0.1]), dtype=torch.float32),
-       N=10,
-       p=10):
-  #Calculate the quadratic term
-  quadratic_term = 0.5 * torch.matmul(x.T, torch.matmul(H, x))
-  # Calculate linear term
-  linear_term = torch.sum(torch.matmul(b_list, x))
-  #Calculate normed term
-  normed_term = torch.sum(torch.abs(x).pow(p))
-  value = quadratic_term  + (1 / N) * linear_term + normed_term
-  return value
+def f1(x: torch.Tensor, b_list=None, H=None, N=10, p=10):
+    '''
+    Objective function for regularized quadratic problem.
+    Define function to minimize (including N and power for L10 norm)
+    '''
+    np.random.seed(62)
+    # Generate random defaults after the seed is set
+    if b_list is None:
+        b_list = torch.tensor(
+            np.random.multivariate_normal(mean=np.zeros(2), cov=np.diag([0.1, 0.001]), size=10), 
+            dtype=torch.float32
+        )
+        
+    if H is None:
+        H = torch.tensor(np.diag([1, -0.1]), dtype=torch.float32)
+        
+    quadratic_term = 0.5 * (x @ H @ x)
+    linear_term = torch.sum(torch.matmul(b_list, x))
+    normed_term = torch.sum(torch.abs(x).pow(p))
+    value = quadratic_term + (1 / N) * linear_term + normed_term
+    return value
 
 def f1_plot(x : torch.tensor,
        b_list = torch.tensor(np.random.multivariate_normal(mean=np.zeros(2), cov=np.diag([0.1, 0.001]), size=10), dtype=torch.float32),
@@ -86,9 +92,10 @@ def f1_plot(x : torch.tensor,
        N=10,
        p=10):
   # Reshape x to ensure it's a 2D tensor
+  np.random.seed(62)
   x = x.view(-1, 1)
   #Calculate the quadratic term
-  quadratic_term = 0.5 * torch.matmul(x.T, torch.matmul(H, x))
+  quadratic_term = 0.5 * torch.matmul(x, torch.matmul(H, x))
   # Calculate linear term
   linear_term = torch.sum(torch.matmul(b_list, x))
   #Calculate normed term
@@ -97,25 +104,29 @@ def f1_plot(x : torch.tensor,
   return value
 
 ###Phase Retrieval
-# Set parameters
-d = 10
-N = 200
-
-# Generate x* from N(0, I_d/d)
-x_star = np.random.multivariate_normal(mean=np.zeros(d), cov=np.eye(d) / d, size=1).reshape(-1,1)
-x_star = torch.tensor(x_star, dtype=torch.float32)
-
-# Generate a_i's from N(0, I_d)
-a_list = np.random.multivariate_normal(mean=np.zeros(d), cov=np.eye(d), size=N)
-a_list = torch.tensor(a_list, dtype=torch.float32)
 
 def f2(x,
-       a_list = a_list,
-       x_star = x_star,
-       N = N):
-  sum =  torch.sum((torch.matmul(a_list, x).pow(2) - torch.matmul(a_list, x_star).pow(2)).pow(2))
-  value = (1/N) * sum
-  return value
+       a_list=None,
+       x_star=None,
+       d=10,  
+       N=200):
+    '''
+    Objective function for phase retrieval problem.
+    '''
+    np.random.seed(23)
+    torch.manual_seed(23)
+    torch.cuda.manual_seed(23)
+    if x_star is None:
+        x_star = np.random.multivariate_normal(mean=np.zeros(d), cov=np.eye(d) / d, size=1).reshape(-1,1)
+        x_star = torch.tensor(x_star, dtype=torch.float32)
+
+    if a_list is None:
+        a_list = np.random.multivariate_normal(mean=np.zeros(d), cov=np.eye(d), size=N)
+        a_list = torch.tensor(a_list, dtype=torch.float32)
+        
+    total = torch.sum((torch.matmul(a_list, x).pow(2) - torch.matmul(a_list, x_star).pow(2)).pow(2))
+    value = (1 / N) * total
+    return value
 
 
 ### For Demonstration of Escape from Saddle points

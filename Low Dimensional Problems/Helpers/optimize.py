@@ -208,7 +208,7 @@ def optimize_nonlinear(fun,a,b,w,l,s,
     total_loss = 0.0  # Reset total_loss for each iteration
     for batch, (a,b,w,l) in enumerate(data_loader):
       optimizer.zero_grad()
-      batch_loss = obj(a, b, w, l, s)
+      batch_loss = fun(a, b, w, l, s)
       batch_loss.backward()
       optimizer.step()
 
