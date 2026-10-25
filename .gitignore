@@ -10,6 +10,7 @@
 *.pt
 *.pth
 *.tiff
+*.pyc
 
 #ignore the following folders
 
