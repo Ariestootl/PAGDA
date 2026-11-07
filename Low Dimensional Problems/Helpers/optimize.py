@@ -76,37 +76,6 @@ def optimize2(fun, x,
       
     return results
 
-
-def optimize_nonlinear2(fun,a,b,w,l,s,
-                       optimizer: torch.optim.Optimizer,
-                       max_iter = 14000,
-                       loss_steps=1000):
-  results = {"loss": [],
-            "step_size": [],
-            "denom": [],
-            "norm_m": []}
-
-  def closure():  # Define closure without any arguments
-    optimizer.zero_grad()
-    loss = fun(a,b,w,l,s)
-    loss.backward()
-    return loss  # Return the loss value
-
-  for i in tqdm(range(max_iter)):
-    _, loss , step_size, _, _ = optimizer.step(closure);
-
-    if i % loss_steps == 0:
-        print(f"Step {i}, Loss: {loss.item():.8f}")
-    results["loss"].append(loss.item())
-    results["step_size"].append(step_size)
-    
-    # Retrieve optimized parameters
-    a_opt = a.detach().numpy()
-    b_opt = b.detach().numpy()
-    w_opt = w.detach().numpy()
-    l_opt = l.detach().numpy()
-  return a_opt, b_opt, w_opt, l_opt, results
-
 # Perform the optimization
 def optimize3(fun, x, optimizer: torch.optim.Optimizer, max_iter = 2000, loss_steps=100):
   results = {"loss": [],
@@ -170,61 +139,60 @@ def optimize4(fun, x,
 
 #Functionize the optimization process loop 1
 
-def optimize_nonlinear1(fun,a,b,w,l,s,
+def optimize_nonlinear1(fun, a, b, w, l, s,
+                       optimizer: torch.optim.Optimizer,
+                       max_iter=14000,
+                       loss_steps=1000):
+    
+    results = {
+        "loss": [],
+        "step_size": [],
+    }
+    
+    for i in tqdm(range(max_iter)):
+        optimizer.zero_grad()
+        loss = fun(a, b, w, l, s)
+        loss.backward()
+        optimizer.step()
+            
+        if i % loss_steps == 0:
+            print(f"Step {i}, Loss: {loss.item():.8f}")
+            
+        results["loss"].append(loss.item())
+        
+    a_opt = a.detach().cpu().numpy()  
+    b_opt = b.detach().cpu().numpy()
+    w_opt = w.detach().cpu().numpy()
+    l_opt = l.detach().cpu().numpy()
+    
+    return a_opt, b_opt, w_opt, l_opt, results
+
+def optimize_nonlinear2(fun, a, b, w, l, s,
                        optimizer: torch.optim.Optimizer,
                        max_iter = 14000,
-                       loss_steps=1000):
-  results = {"loss" : []}
-  # a = a.to(device)
-  # b = b.to(device)
-  # w = w.to(device)
-  # l = l.to(device)
-  for i in tqdm(range(max_iter)):
-    optimizer.zero_grad()
-    loss = fun(a,b,w,l,s)
-    loss.backward()
-    optimizer.step()
+                       loss_steps = 1000):
+    
+    results = {"loss": [],
+               "step_size": []}
 
-    if i % loss_steps == 0:
-        print(f"Step {i}, Loss: {loss.item():.8f}")
-    results["loss"].append(loss.item())
-    # Retrieve optimized parameters
-    a_opt = a.detach().numpy()
-    b_opt = b.detach().numpy()
-    w_opt = w.detach().numpy()
-    l_opt = l.detach().numpy()
-  return a_opt, b_opt, w_opt, l_opt, results
+    for i in tqdm(range(max_iter)):
+        optimizer.zero_grad()
+        loss = fun(a, b, w, l, s)
+        loss.backward()
+        _, _, step_size, _ = optimizer.step()
 
+        if i % loss_steps == 0:
+            print(f"Step {i}, Loss: {loss.item():.8f}")
+            
+        results["loss"].append(loss.item())
+        if torch.is_tensor(step_size):
+            results["step_size"].append(step_size.detach().cpu().tolist())
+        else:
+            results["step_size"].append(step_size)
 
-#Functionize Optimization Loops Part 2
-def optimize_nonlinear(fun,a,b,w,l,s,
-               optimizer: torch.optim.Optimizer,
-               data_loader: torch.utils.data.DataLoader,
-               max_iter = 14000,
-               loss_steps=1000,
-               ):
-  results = {"loss" : []}
-  for i in tqdm(range(max_iter)):
-    total_loss = 0.0  # Reset total_loss for each iteration
-    for batch, (a,b,w,l) in enumerate(data_loader):
-      optimizer.zero_grad()
-      batch_loss = fun(a, b, w, l, s)
-      batch_loss.backward()
-      optimizer.step()
-
-      # Accumulate batch_loss to total_loss
-      total_loss += batch_loss.item()
-
-      # Compute mean batch loss
-      mean_batch_loss = total_loss / len(data_loader)
-
-    results["loss"].append(mean_batch_loss)
-    if i % loss_steps == 0:
-        print(f'Iteration [{i}/{max_iter}], Mean Batch Loss: {mean_batch_loss:.4f}')
-
-  # Retrieve optimized parameters after training
-  a_opt = a.detach().numpy()
-  b_opt = b.detach().numpy()
-  w_opt = w.detach().numpy()
-  l_opt = l.detach().numpy()
-  return a_opt, b_opt, w_opt, l_opt, results
+    a_opt = a.detach().cpu().numpy()
+    b_opt = b.detach().cpu().numpy()
+    w_opt = w.detach().cpu().numpy()
+    l_opt = l.detach().cpu().numpy()
+    
+    return a_opt, b_opt, w_opt, l_opt, results

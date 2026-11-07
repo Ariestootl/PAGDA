@@ -64,7 +64,11 @@ def obj(a, b, w, l, s, omega=3.2, s0=3):
     return torch.mean((y_hat - y_star) ** 2)
 
 
-def f1(x: torch.Tensor, b_list=None, H=None, N=10, p=10):
+def f1(x: torch.Tensor, 
+       b_list=None, 
+       H=None, 
+       with_normed_term: bool = True, 
+       N=10, p=10):
     '''
     Objective function for regularized quadratic problem.
     Define function to minimize (including N and power for L10 norm)
@@ -83,7 +87,10 @@ def f1(x: torch.Tensor, b_list=None, H=None, N=10, p=10):
     quadratic_term = 0.5 * (x @ H @ x)
     linear_term = torch.sum(torch.matmul(b_list, x))
     normed_term = torch.sum(torch.abs(x).pow(p))
-    value = quadratic_term + (1 / N) * linear_term + normed_term
+    if with_normed_term:
+        value = quadratic_term + (1 / N) * linear_term + normed_term
+    else:
+        value = quadratic_term + (1 / N) * linear_term
     return value
 
 def f1_plot(x : torch.tensor,
