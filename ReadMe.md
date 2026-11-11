@@ -9,8 +9,8 @@
 ## 👥 About the Researchers
 This research is being developed and conducted by:
 
-*   **De Los Santos, Jose Aries E.**
-*   **Mendoza, Renier G.**
+*   **[De Los Santos, Jose Aries E.](https://github.com/Ariestootl)**
+*   **[Mendoza, Renier G.](https://math.upd.edu.ph/faculty/mendoza-renier)**
 *   **[Mohammad, Rhudaina Z.](https://math.upd.edu.ph/faculty/mohammad-rhudaina)**
 
 **Numerical Analysis and Scientific Computing Group**  
