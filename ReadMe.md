@@ -2,7 +2,7 @@
 
 **PAGDA** is a novel optimization algorithm designed to navigate non-convex landscapes efficiently. It extends the **Perturbed Accelerated Gradient Descent (PAGD)** algorithm proposed by [Jin et al. (2018)](https://proceedings.mlr.press/v75/jin18a/jin18a.pdf) by integrating an adaptive learning rate mechanism.
 
-**Author's Note:** The motivation behind PAGDA is straightforward: we wanted to combine the best of all worlds (acceleration, adaptivity, and saddle-point escape) into a single optimizer. I want to make this accessible ASAP so everyone can try training great models with it (if it really works! 🤞).
+**Author's Note:** The motivation behind PAGDA is straightforward: we wanted to combine the best of all worlds (acceleration, adaptive learning rate, and saddle-point escape) into a single optimizer. I want to make this accessible ASAP so everyone can try training great models with it.
 
 ⚠️ **A Note on Complexity:** While the concept is simple, the implementation is not. The algorithm introduces several new hyperparameters compared to standard optimizers. Tuning these parameters is non-trivial and may require careful experimentation.
 
@@ -13,8 +13,9 @@ This research is being developed and conducted by:
 *   **[Mendoza, Renier G.](https://math.upd.edu.ph/faculty/mendoza-renier)**
 *   **[Mohammad, Rhudaina Z.](https://math.upd.edu.ph/faculty/mohammad-rhudaina)**
 
-**Numerical Analysis and Scientific Computing Group**  
-Institute of Mathematics, College of Science, University of the Philippines Diliman
+
+🏫 **Academic Affiliation**
+**[Numerical Analysis Scientific Computing (NASC) Group](https://math.upd.edu.ph/research/numerical-analysis-and-scientific-computing)** | Institute of Mathematics, UP Diliman
 
 ### Key Innovations
 While PAGD relies on a fixed scalar step size, PAGDA incorporates the adaptive learning rate properties of **RMSprop** and **AMSGrad**. Specifically, it utilizes:
