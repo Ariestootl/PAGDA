@@ -22,7 +22,7 @@
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
 
-# 👥 About the Authors
+# 👨‍🔬 About the Authors
 This research is being developed and conducted by:
 
 *   **[De Los Santos, Jose Aries E.](https://github.com/Ariestootl)**
