@@ -1,3 +1,19 @@
+<p align="center">
+<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=2500&pause=500&color=EBF700&width=435&lines=Welcome+to+PAGDA's+repository+%F0%9F%91%8B" alt="Typing SVG" /></a>
+</p>
+
+
+# 👥 About the Authors
+This research is being developed and conducted by:
+
+*   **[De Los Santos, Jose Aries E.](https://github.com/Ariestootl)**
+*   **[Mendoza, Renier G.](https://math.upd.edu.ph/faculty/mendoza-renier)**
+*   **[Mohammad, Rhudaina Z.](https://math.upd.edu.ph/faculty/mohammad-rhudaina)**
+
+
+## 🏫 **Academic Affiliation**
+**[Numerical Analysis Scientific Computing (NASC) Group](https://math.upd.edu.ph/research/numerical-analysis-and-scientific-computing)** | Institute of Mathematics, UP Diliman
+
 # PAGDA: Perturbed Accelerated Gradient Descent with Adaptive Learning Rate
 
 **PAGDA** is a novel optimization algorithm designed to navigate non-convex landscapes efficiently. It extends the **Perturbed Accelerated Gradient Descent (PAGD)** algorithm proposed by [Jin et al. (2018)](https://proceedings.mlr.press/v75/jin18a/jin18a.pdf) by integrating an adaptive learning rate mechanism.
@@ -6,25 +22,14 @@
 
 ⚠️ **A Note on Complexity:** While the concept is simple, the implementation is not. The algorithm introduces several new hyperparameters compared to standard optimizers. Tuning these parameters is non-trivial and may require careful experimentation.
 
-## 👥 About the Researchers
-This research is being developed and conducted by:
-
-*   **[De Los Santos, Jose Aries E.](https://github.com/Ariestootl)**
-*   **[Mendoza, Renier G.](https://math.upd.edu.ph/faculty/mendoza-renier)**
-*   **[Mohammad, Rhudaina Z.](https://math.upd.edu.ph/faculty/mohammad-rhudaina)**
-
-
-🏫 **Academic Affiliation**
-**[Numerical Analysis Scientific Computing (NASC) Group](https://math.upd.edu.ph/research/numerical-analysis-and-scientific-computing)** | Institute of Mathematics, UP Diliman
-
-### Key Innovations
+## Key Innovations
 While PAGD relies on a fixed scalar step size, PAGDA incorporates the adaptive learning rate properties of **RMSprop** and **AMSGrad**. Specifically, it utilizes:
 * The **adaptive learning rate mechanism** characteristic of RMSprop.
 * An **auxiliary second moment estimate** (inspired by AMSGrad) to stabilize convergence and ensure the step size does not increase drastically in volatile landscapes.
 
 This combination allows PAGDA to escape saddle points efficiently (via perturbation) while maintaining robust convergence rates on ill-conditioned curvature (via adaptivity).
 
-### Comparison
+## Comparison
 | Feature | PAGD (Jin et al. 2018) | PAGDA (Ours) |
 | :--- | :---: | :---: |
 | **Momentum** | Nesterov | Nesterov |
@@ -96,19 +101,5 @@ These flags enable or disable specific components of the hybrid algorithm.
 
 ---
 
-<!-- ## 💡 Usage & Tuning Guide
-
-Because `PAGDA` combines multiple mechanisms, random tuning can lead to instability. Follow this guide for effective use:
-
-**1. Start with the Basics (`lr`, `betas`)**
-Treat `lr` as your primary knob. Since `PAGDA` uses adaptive learning rates (`alr=True`), you can generally use similar learning rates to Adam (e.g., `1e-3` or `1e-4`).
-
-**2. Tuning the Escape Mechanism**
-If your loss curve flatlines (stuck in a saddle point) but never jumps down:
-* **Increase `g_thres`:** The optimizer might not think the gradient is "small enough" to trigger an escape. Raising this (e.g., to `0.2`) makes it more sensitive to saddle points.
-* **Decrease `t_thres`:** Tells the optimizer to wait fewer iterations before attempting an escape.
-
-**3. Handling Divergence (Loss explodes)**
-If the loss spikes massively and doesn't recover:
-* **Check `pert_norm` & `gamma`:** The perturbation might be too violent. Reduce `pert_norm` (e.g., to `0.01`) or `gamma` to make the kick softer.
-* **Enable `asme`:** Ensure `asme=True`. This stabilizes the adaptive learning rate by preventing it from growing too large in volatile landscapes. -->
+# 💻 Language and Tools
+![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?style=for-the-badge&logo=PyTorch&logoColor=white) ![OpenCV](https://img.shields.io/badge/OpenCV-%235C3EE8.svg?style=for-the-badge&logo=opencv&logoColor=white) ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white) ![SciPy](https://img.shields.io/badge/SciPy-%230C55A5.svg?style=for-the-badge&logo=scipy&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-%23ffffff.svg?style=for-the-badge&logo=Matplotlib&logoColor=black)
