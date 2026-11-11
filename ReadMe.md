@@ -79,7 +79,7 @@ These parameters behave similarly to standard optimizers like `Adam` or `RMSprop
 | `lr` | `1e-4` | **Learning Rate.** The step size for the optimization updates. |
 | `betas` | `(0.9, 0.999)` | **Coefficients.** Used for computing running averages of first and second order moments respectively (same as Adam). |
 | `eps` | `1e-8` | **Epsilon.** A small term added to the denominator to improve numerical stability. |
-| `weight_decay` | `0.0` | **L2 Penalty.** Adds a weight decay term to the loss function which might help with overfitting issues. |
+| `weight_decay` | `1e-2` | **L2 Penalty.** Adds a weight decay term to the loss function which might help with overfitting issues. |
 
 ### 2. Perturbation & Saddle Escape Mechanism
 These parameters control **when** and **how** the optimizer perturbs the weights to escape saddle points (based on *Jin et al., 2018* and *Guo et al. (2024)*).
