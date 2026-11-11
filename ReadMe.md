@@ -11,7 +11,7 @@ This research is being developed and conducted by:
 
 *   **De Los Santos, Jose Aries E.**
 *   **Mendoza, Renier G.**
-*   **Mohammad, Rhudaina Z.**
+*   **[Mohammad, Rhudaina Z.](https://math.upd.edu.ph/faculty/mohammad-rhudaina)**
 
 **Numerical Analysis and Scientific Computing Group**  
 Institute of Mathematics, College of Science, University of the Philippines Diliman
