@@ -69,11 +69,7 @@ This repository contains two versions of the PAGDA optimizer, distinguished by t
 
 ## ⚙️ Hyperparameters & Configuration
 
-The `PAGDA` optimizer exposes several hyperparameters to control the interaction between Nesterov acceleration, adaptive learning rates, and the saddle-point escape mechanism.
-
-<!-- <h3>
-  <code>PAGDA</code>(<em>params</em>, <em>lr=0.0001</em>, <em>betas=(0.9, 0.999)</em>, <em>s=1e-4</em>, <em>eps=1e-05</em>, <em>gamma=5</em>, <em>t_thres=10</em>, <em>g_thres=0.1</em>, <em>pert_norm=0.02</em>, <em>rseed=42</em>, <em>weight_decay=0.0</em>, <em>asme=True</em>, <em>bias_correction_decay=False</em>, <em>bias_correction_momentum=False</em>, <em>nce=True</em>) — <a href="https://github.com/Ariestootl/PAGDA/blob/main/Optimizers/PAGDA.py">[source]</a>
-</h3> -->
+`PAGDA` has several hyperparameters to control the interaction between Nesterov acceleration, adaptive learning rate, and the saddle-point escape mechanism.
 
 ### [[source]](https://github.com/Ariestootl/PAGDA/blob/main/Optimizers/PAGDA.py)
 
