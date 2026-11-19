@@ -80,7 +80,7 @@ The `PAGDA` optimizer exposes several hyperparameters to control the interaction
 ```python
 from PAGDA import PAGDA
 
-PAGDA(params, lr=0.0001, betas=(0.9, 0.999), s=1e-4, eps=1e-05, gamma=5,
+PAGDA(params, lr=1e-4, betas=(0.9, 0.999), s=1e-4, eps=1e-05, gamma=5,
     t_thres=10, g_thres=0.1, pert_norm=0.02, rseed=42, weight_decay=0.0,
     asme=True, bias_correction_decay=False, bias_correction_momentum=False,
     nce=True,
