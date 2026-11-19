@@ -78,7 +78,9 @@ The `PAGDA` optimizer exposes several hyperparameters to control the interaction
 ### [[source]](https://github.com/Ariestootl/PAGDA/blob/main/Optimizers/PAGDA.py)
 
 ```python
-class PAGDA(
+from PAGDA import PAGDA
+
+PAGDA(
     params,
     lr=0.0001,
     betas=(0.9, 0.999),
