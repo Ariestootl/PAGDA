@@ -95,6 +95,7 @@ class PAGDA(
     bias_correction_momentum=False,
     nce=True,
 )
+```
 ### 1. Standard Optimization Parameters
 These parameters behave similarly to standard optimizers like `Adam` or `RMSprop`.
 
