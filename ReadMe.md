@@ -73,7 +73,7 @@ The `PAGDA` optimizer exposes several hyperparameters to control the interaction
 
 <div style="background-color: #161b22; border-left: 4px solid #EE4C2C; padding: 12px 16px; border-radius: 6px; font-family: monospace; font-size: 14px;">
 <strong>PAGDA</strong>(<em>params</em>, <em>lr=0.0001</em>, <em>betas=(0.9, 0.999)</em>, <em>s=1e-4</em>, <em>eps=1e-05</em>, <em>gamma=5</em>, <em>t_thres=10</em>, <em>g_thres=0.1</em>, <em>pert_norm=0.02</em>, <em>rseed=42</em>, <em>weight_decay=0.0</em>, <em>asme=True</em>, <em>bias_correction_decay=False</em>, <em>bias_correction_momentum=False</em>, <em>nce=True</em>)
-  <!-- <a href="https://github.com/Ariestootl/PAGDA-PyTorch/blob/main/pagda/optimizer.py" style="float: right; color: #58a6ff; text-decoration: none;">[source]</a> -->
+  <a href="https://github.com/Ariestootl/PAGDA/Optimizers/PAGDA.py" style="float: right; color: #58a6ff; text-decoration: none;">[source]</a>
 </div>
 
 ### 1. Standard Optimization Parameters
