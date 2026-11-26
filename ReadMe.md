@@ -72,11 +72,55 @@ This repository contains two versions of the PAGDA optimizer, distinguished by t
 `PAGDA` has several hyperparameters to control the interaction between Nesterov acceleration, adaptive learning rate, and the saddle-point escape mechanism. [[source]](https://github.com/Ariestootl/PAGDA/blob/main/Optimizers/PAGDA.py)
 
 ```python
-from PAGDA import PAGDA
+import torch
+from Optimizers.PAGDA import PAGDA
 
-PAGDA(params, lr=1e-4, betas=(0.9, 0.999), s=1e-4, eps=1e-05, gamma=5,
-    t_thres=10, g_thres=0.1, pert_norm=0.02, rseed=42, weight_decay=0.0,
-    asme=True, bias_correction_decay=False, bias_correction_momentum=False,
+
+class MLP(torch.nn.Module):
+    """
+    A simple MLP in PyTorch
+    Input size: 28 x 28 = 784
+    One hidden layer: 100 neurons
+    Output size: 10 neurons
+    """
+
+    def __init__(
+        self,
+        input_shape: int = 28 * 28,
+        output_shape: int = 10,
+        hidden_units: int = 100,
+    ):
+        super().__init__()
+        self.LinearStack = torch.nn.Sequential(
+            torch.nn.Flatten(),
+            torch.nn.Linear(input_shape, hidden_units),
+            torch.nn.ReLU(inplace=False),
+            torch.nn.Linear(hidden_units, output_shape),
+        )
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.LinearStack(x)
+
+
+torch.manual_seed(0)
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+model = MLP(input_shape=28 * 28, output_shape=10).to(device)
+
+optimizer = PAGDA(
+    params=model.parameters(),
+    lr=1e-4,
+    betas=(0.9, 0.999),
+    s=1e-4,
+    eps=1e-05,
+    gamma=5,
+    t_thres=10,
+    g_thres=0.1,
+    pert_norm=0.02,
+    rseed=42,
+    weight_decay=0.0,
+    asme=True,
+    bias_correction_decay=False,
+    bias_correction_momentum=False,
     nce=True,
 )
 ```
