@@ -71,6 +71,7 @@ This repository contains two versions of the PAGDA optimizer, distinguished by t
 
 `PAGDA` has several hyperparameters to control the interaction between Nesterov acceleration, adaptive learning rate, and the saddle-point escape mechanism. [[source]](https://github.com/Ariestootl/PAGDA/blob/main/Optimizers/PAGDA.py)
 
+**Example Usage:**
 ```python
 import torch
 from Optimizers.PAGDA import PAGDA
