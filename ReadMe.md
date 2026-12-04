@@ -179,7 +179,7 @@ This project and its computational source code are licensed under the **[MIT Lic
 If you find this repository or algorithm useful in your research, please cite our paper:
 
 ```sh
-@article{PAGDA_2026,
+@article{PAGDA,
   title={Perturbed Accelerated Gradient Descent with Adaptive learning rate (PAGDA): Formulation and applications in deep learning},
   author={De Los Santos, Jose Aries E. and Mendoza, Renier G. and Mohammad, Rhudaina Z.},
   journal={Applied Soft Computing},
