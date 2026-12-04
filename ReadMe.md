@@ -2,8 +2,6 @@
 <a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=25&duration=2500&pause=500&color=EBF700&width=435&lines=Welcome+to+PAGDA's+repository+%F0%9F%91%8B" alt="Typing SVG" /></a>
 </p>
 
-# ✨Perturbed Accelerated Gradient Descent with Adaptive learning rate (PAGDA): Formulation and applications in deep learning✨
-
 # 💻 Tech Stack & Work Environment
 
 ### ⚛️ Core Frameworks & Language
@@ -182,7 +180,7 @@ If you find this repository or algorithm useful in your research, please cite ou
 
 ```sh
 @article{PAGDA_2026,
-  title={Perturbed Accelerated Gradient Descent with Adaptive Learning Rate},
+  title={Perturbed Accelerated Gradient Descent with Adaptive learning rate (PAGDA): Formulation and applications in deep learning},
   author={De Los Santos, Jose Aries E. and Mendoza, Renier G. and Mohammad, Rhudaina Z.},
   journal={Applied Soft Computing},
   year={2026},
