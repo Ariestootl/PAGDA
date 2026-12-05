@@ -55,18 +55,6 @@ This combination allows PAGDA to escape saddle points efficiently (via perturbat
 | **Learning Rate** | Fixed / Manual Decay | **Adaptive (RMSprop/AMSGrad style)** |
 
 
-<!-- ## 📦 Implemented Variants
-This repository contains two versions of the PAGDA optimizer, distinguished by their saddle-point escaping strategies:
-
-1.  **PAGDA**
-    * Integrates the adaptive learning rate with the standard **uniform perturbation** mechanism.
-    * Follows the perturbation strategy proposed by [Jin et al. (2017)](http://proceedings.mlr.press/v70/jin17a/jin17a.pdf).
-
-2.  **PAGDAv2**
-    * An extended version that provides a user-configurable option for the perturbation type.
-    * **Option A:** Uniform perturbation (Jin et al., 2017).
-    * **Option B:** **Non-uniform perturbation**, proposed by [Guo et al. (2024)](https://doi.org/10.1016/j.jcmds.2024.100090). -->
-
 ## ⚙️ Hyperparameters & Configuration
 
 `PAGDA` has several hyperparameters to control the interaction between Nesterov acceleration, adaptive learning rate, and the saddle-point escape mechanism. [[source]](https://github.com/Ariestootl/PAGDA/blob/main/Optimizers/PAGDA.py)
