@@ -121,7 +121,7 @@ These parameters behave similarly to standard optimizers like `Adam` or `RMSprop
 | `eps` | `1e-8` | **Epsilon.** A small term added to the denominator to improve numerical stability. |
 | `weight_decay` | `1e-2` | **L2 Penalty.** Adds a weight decay term to the loss function which might help with overfitting issues. |
 
-### 2. Uniform Perturbation & Saddle Escape Mechanism
+### 2. Perturbation & Saddle-point Escape Mechanism
 These parameters control **when** and **how** the optimizer perturbs the weights to escape saddle points (based on *Jin et al., 2017*).
 
 | Parameter | Default | Description |
@@ -131,13 +131,11 @@ These parameters control **when** and **how** the optimizer perturbs the weights
 | `pert_norm` | `0.02` | **Perturbation Radius.** Controls the magnitude/radius of the noise added to the weights. |
 | `rseed` | `42` | **Random Seed.** Fixes the seed for noise generation to ensure reproducibility. |
 
-For these following parameters:
 #### Negative Curvature Exploitation (NCE) parameters:
 | Parameter | Default | Description |
-| :--- | :--- | :--- | 
-| `gamma` | `5` | *refer to [Jin et al. (2018)](https://proceedings.mlr.press/v75/jin18a/jin18a.pdf)* |
-| `s` | `1e-4` | *refer to [Jin et al. (2018)](https://proceedings.mlr.press/v75/jin18a/jin18a.pdf)* |
-
+| :--- | :--- | :--- |
+| `gamma` | `5` | Negative curvature threshold controlling when NCE triggers. |
+| `s` | `1e-4` | Momentum-norm threshold used inside NCE. |
 
 ### 3. Algorithm Feature Flags (Booleans)
 These flags enable or disable specific components of the hybrid algorithm.
