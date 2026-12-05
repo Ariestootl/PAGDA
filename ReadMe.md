@@ -120,8 +120,6 @@ optimizer = PAGDA(
     rseed=42,
     weight_decay=0.0,
     asme=True,
-    bias_correction_decay=False,
-    bias_correction_momentum=False,
     nce=True,
 )
 ```
@@ -135,7 +133,7 @@ These parameters behave similarly to standard optimizers like `Adam` or `RMSprop
 | `eps` | `1e-8` | **Epsilon.** A small term added to the denominator to improve numerical stability. |
 | `weight_decay` | `1e-2` | **L2 Penalty.** Adds a weight decay term to the loss function which might help with overfitting issues. |
 
-### 2. Perturbation & Saddle Escape Mechanism
+### 2. Uniform Perturbation & Saddle Escape Mechanism
 These parameters control **when** and **how** the optimizer perturbs the weights to escape saddle points (based on *Jin et al., 2018* and *Guo et al. (2024)*).
 
 | Parameter | Default | Description |
@@ -152,12 +150,6 @@ For these following parameters:
 | `gamma` | `5` | *refer to [Jin et al. (2018)](https://proceedings.mlr.press/v75/jin18a/jin18a.pdf)* |
 | `s` | `1e-4` | *refer to [Jin et al. (2018)](https://proceedings.mlr.press/v75/jin18a/jin18a.pdf)* |
 
-#### Non uniform perturbation parameters (for PAGDAv2)
-| Parameter | Default | Description |
-| :--- | :--- | :--- |
-| `t_count` | `100` | *refer to [Guo et al. (2024)](https://doi.org/10.1016/j.jcmds.2024.100090)* |
-| `h` | `0.04` | *refer to [Guo et al. (2024)](https://doi.org/10.1016/j.jcmds.2024.100090)* |
-| `alpha` | `5.0` | *refer to [Guo et al. (2024)](https://doi.org/10.1016/j.jcmds.2024.100090)* |
 
 ### 3. Algorithm Feature Flags (Booleans)
 These flags enable or disable specific components of the hybrid algorithm.
@@ -167,10 +159,8 @@ These flags enable or disable specific components of the hybrid algorithm.
 | `asme` | `True` | **Auxiliary Second Moment Estimate.** Enables the AMSGrad-style "max" memory to ensure non-increasing learning rates. |
 | `nce` | `True` | **Negative Curvature Exploitation.** Enables NCE feature. |
 | `alr` | `True` | **Adaptive Learning Rate.** Toggles the RMSprop-style adaptive elementwise scaling. |
-| `bias_correction_decay` | `False` | Enables bias correction for the second moment estimate (similar to Adam). |
-| `bias_correction_momentum`| `False` | Enables bias correction for the first moment estimate. |
-| `ot` | `False` | **Optimization Type.** Specifies if the type of perturbation to be used is non-uniform. |
-
+<!-- | `bias_correction_decay` | `False` | Enables bias correction for the second moment estimate (similar to Adam). |
+| `bias_correction_momentum`| `False` | Enables bias correction for the first moment estimate. | -->
 ---
 
 # 📄 License & Citation
