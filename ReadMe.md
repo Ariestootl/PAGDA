@@ -122,7 +122,7 @@ These parameters behave similarly to standard optimizers like `Adam` or `RMSprop
 | `weight_decay` | `1e-2` | **L2 Penalty.** Adds a weight decay term to the loss function which might help with overfitting issues. |
 
 ### 2. Uniform Perturbation & Saddle Escape Mechanism
-These parameters control **when** and **how** the optimizer perturbs the weights to escape saddle points (based on *Jin et al., 2018* and *Guo et al. (2024)*).
+These parameters control **when** and **how** the optimizer perturbs the weights to escape saddle points (based on *Jin et al., 2017*).
 
 | Parameter | Default | Description |
 | :--- | :--- | :--- |
