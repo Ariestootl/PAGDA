@@ -158,8 +158,8 @@ If you find this repository or algorithm useful in your research, please cite ou
 @article{PAGDA,
   title={Perturbed Accelerated Gradient Descent with Adaptive learning rate (PAGDA): Formulation and applications in deep learning},
   author={De Los Santos, Jose Aries E. and Mendoza, Renier G. and Mohammad, Rhudaina Z.},
-  journal={Applied Soft Computing},
+  journal={},
   year={2026},
-  note={Under Peer Review}
+  note={}
 }
 ``
