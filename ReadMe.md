@@ -38,7 +38,10 @@ This research is being developed and conducted by:
 
 📝 **Author's Note:** The motivation behind PAGDA is straightforward: we wanted to combine the best of all worlds (acceleration, adaptive learning rate, and saddle-point escape) into a single optimizer. We want to make this accessible as soon as possible so everyone can try training great models with it.
 
-⚠️ **A Note on Complexity:** While the concept is simple, the implementation is not. The algorithm introduces several new hyperparameters compared to standard optimizers. Tuning these parameters is non-trivial and may require careful experimentation.
+> [!NOTE]
+> ⚠️ **A Note on Complexity:**
+>
+> While the concept is simple, the implementation is not. The algorithm introduces several new hyperparameters compared to standard optimizers. Tuning these parameters is non-trivial and may require careful experimentation.
 
 ## 💡 Key Innovations
 While PAGD relies on a fixed scalar step size, PAGDA incorporates the adaptive learning rate properties of **RMSprop** and **AMSGrad**. Specifically, it utilizes:
