@@ -119,22 +119,22 @@ optimizer = PAGDA(
 ### 1. Standard Optimization Parameters
 These parameters behave similarly to standard optimizers like `Adam` or `RMSprop`.
 
-| Parameter | Default | Description |
-| :--- | :--- | :--- |
-| `lr` | `1e-4` | **Learning Rate.** The step size for the optimization updates. |
-| `betas` | `(0.9, 0.999)` | **Coefficients.** Used for computing running averages of first and second order moments respectively (same as Adam). |
-| `eps` | `1e-8` | **Epsilon.** A small term added to the denominator to improve numerical stability. |
-| `weight_decay` | `1e-2` | **L2 Penalty.** Adds a weight decay term to the loss function which might help with overfitting issues. |
+> | Parameter | Default | Description |
+> | :--- | :--- | :--- |
+> | `lr` | `1e-4` | **Learning Rate.** The step size for the optimization updates. |
+> | `betas` | `(0.9, 0.999)` | **Coefficients.** Used for computing running averages of first and second order moments respectively (same as Adam). |
+> | `eps` | `1e-8` | **Epsilon.** A small term added to the denominator to improve numerical stability. |
+> | `weight_decay` | `1e-2` | **L2 Penalty.** Adds a weight decay term to the loss function which might help with overfitting issues. |
 
 ### 2. Perturbation & Saddle-point Escape Mechanism
 These parameters control **when** and **how** the optimizer perturbs the weights to escape saddle points (based on *[Jin et al., 2017](https://proceedings.mlr.press/v70/jin17a/jin17a.pdf)*).
 
-| Parameter | Default | Description |
-| :--- | :--- | :--- |
-| `g_thres` | `0.1` | **Gradient Threshold.** If the gradient norm drops below this value, the optimizer considers itself "stuck" and prepares to perturb. |
-| `t_thres` | `10` | **Time Threshold.** The number of iterations the gradient must remain small before a perturbation is triggered. |
-| `pert_norm` | `0.02` | **Perturbation Radius.** Controls the magnitude/radius of the noise added to the weights. |
-| `rseed` | `42` | **Random Seed.** Fixes the seed for noise generation to ensure reproducibility. |
+> | Parameter | Default | Description |
+> | :--- | :--- | :--- |
+> | `g_thres` | `0.1` | **Gradient Threshold.** If the gradient norm drops below this value, the optimizer considers itself "stuck" and prepares to perturb. |
+> | `t_thres` | `10` | **Time Threshold.** The number of iterations the gradient must remain small before a perturbation is triggered. |
+> | `pert_norm` | `0.02` | **Perturbation Radius.** Controls the magnitude/radius of the noise added to the weights. |
+> | `rseed` | `42` | **Random Seed.** Fixes the seed for noise generation to ensure reproducibility. |
 
 #### Negative Curvature Exploitation (NCE) parameters:
 | Parameter | Default | Description |
