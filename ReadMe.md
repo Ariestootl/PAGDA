@@ -116,43 +116,47 @@ optimizer = PAGDA(
     nce=True,
 )
 ```
+
 ### 1. Standard Optimization Parameters
-These parameters behave similarly to standard optimizers like `Adam` or `RMSprop`.
+Behave similarly to standard adaptive optimizers such as `Adam` or `RMSprop`.
 
-| Parameter | Default | Description |
-| :--- | :--- | :--- |
-| `lr` | `1e-4` | **Learning Rate.** The step size for the optimization updates. |
-| `betas` | `(0.9, 0.999)` | **Coefficients.** Used for computing running averages of first and second order moments respectively (same as Adam). |
-| `eps` | `1e-8` | **Epsilon.** A small term added to the denominator to improve numerical stability. |
-| `weight_decay` | `1e-2` | **L2 Penalty.** Adds a weight decay term to the loss function which might help with overfitting issues. |
+| Parameter | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `lr` | `float` | `1e-4` | **Learning Rate.** Step size for parameter updates. |
+| `betas` | `tuple[float, float]` | `(0.9, 0.999)` | **Moment Coefficients.** Decay rates for the running averages of the first and second moments (same as Adam). |
+| `eps` | `float` | `1e-8` | **Epsilon.** Small constant added to the denominator for numerical stability. |
+| `weight_decay` | `float` | `1e-2` | **Weight Decay.** Penalty applied to discourage overfitting. |
 
-### 2. Perturbation & Saddle-point Escape Mechanism
-These parameters control **when** and **how** the optimizer perturbs the weights to escape saddle points (based on *[Jin et al., 2017](https://proceedings.mlr.press/v70/jin17a/jin17a.pdf)*).
+---
 
-| Parameter | Default | Description |
-| :--- | :--- | :--- |
-| `g_thres` | `0.1` | **Gradient Threshold.** If the gradient norm drops below this value, the optimizer considers itself "stuck" and prepares to perturb. |
-| `t_thres` | `10` | **Time Threshold.** The number of iterations the gradient must remain small before a perturbation is triggered. |
-| `pert_norm` | `0.02` | **Perturbation Radius.** Controls the magnitude/radius of the noise added to the weights. |
-| `rseed` | `42` | **Random Seed.** Fixes the seed for noise generation to ensure reproducibility. |
+### 2. Perturbation & Saddle-Point Escape
+Controls **when** and **how** weights are perturbed to escape saddle points (based on [Jin et al., 2017](https://proceedings.mlr.press/v70/jin17a/jin17a.pdf)).
 
-#### Negative Curvature Exploitation (NCE) parameters:
-| Parameter | Default | Description |
-| :--- | :--- | :--- |
-| `gamma` | `5` | Negative curvature threshold controlling when NCE triggers. |
-| `s` | `1e-4` | Momentum-norm threshold used inside NCE. |
+| Parameter | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `g_thres` | `float` | `0.1` | **Gradient Threshold.** Triggers the "stuck" condition when the gradient norm drops below this value. |
+| `t_thres` | `int` | `10` | **Time Threshold.** Consecutive iterations the gradient must remain below `g_thres` before perturbing. |
+| `pert_norm` | `float` | `0.02` | **Perturbation Radius.** Magnitude of the random noise added to the weights. |
+| `rseed` | `int` | `42` | **Random Seed.** Fixes noise generation for reproducible runs. |
 
-### 3. Algorithm Feature Flags (Booleans)
-These flags enable or disable specific components of the hybrid algorithm.
+#### Negative Curvature Exploitation (NCE)
+> Only active when `nce=True`.
+
+| Parameter | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `gamma` | `float` | `5` | **Curvature Threshold.** Controls when NCE triggers. |
+| `s` | `float` | `1e-4` | **Momentum Threshold.** Momentum-norm cutoff used inside NCE. |
+
+---
+
+### 3. Feature Flags
+Boolean switches to toggle individual components of the hybrid algorithm.
 
 | Flag | Default | Description |
 | :--- | :--- | :--- |
-| `asme` | `True` | **Auxiliary Second Moment Estimate.** Enables the AMSGrad-style "max" memory to ensure non-increasing learning rates. |
-| `nce` | `True` | **Negative Curvature Exploitation.** Enables NCE feature. |
-| `alr` | `True` | **Adaptive Learning Rate.** Toggles the RMSprop-style adaptive elementwise scaling. |
-<!-- | `bias_correction_decay` | `False` | Enables bias correction for the second moment estimate (similar to Adam). |
-| `bias_correction_momentum`| `False` | Enables bias correction for the first moment estimate. | -->
----
+| `asme` | `True` | **Auxiliary Second Moment Estimate.** Enables AMSGrad-style max memory for non-increasing effective learning rates. |
+| `nce` | `True` | **Negative Curvature Exploitation.** Enables the NCE escape step (uses `gamma` and `s`). |
+| `alr` | `True` | **Adaptive Learning Rate.** Toggles RMSprop-style elementwise scaling. |
 
 # 📄 License & Citation
 This project and its computational source code are licensed under the **[MIT License](https://github.com/Ariestootl/PAGDA/blob/main/LICENSE)**.
