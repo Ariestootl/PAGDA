@@ -30,5 +30,8 @@ preferred-citation:
     - family-names: "Mohammad"
       given-names: "Rhudaina"
       orcid: "https://orcid.org/0000-0002-9803-4350"
-  year: 2026
   status: in-preparation
+  # journal: "Journal Name"
+  # doi: "10.xxxx/xxxxxx"
+  # year: 2027
+  # status: advance-online
