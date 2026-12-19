@@ -34,7 +34,7 @@ This research is being developed and conducted by:
 
 # ✨PAGDA: Perturbed Accelerated Gradient Descent with Adaptive Learning Rate✨
 
-⚡ **PAGDA** is a novel optimization algorithm designed to navigate non-convex landscapes efficiently. It extends the **Perturbed Accelerated Gradient Descent (PAGD)** algorithm proposed by [Jin et al. (2018)](https://proceedings.mlr.press/v75/jin18a/jin18a.pdf) by integrating an adaptive learning rate mechanism.
+⚡ **PAGDA** is a first-order gradient-based optimization algorithm designed to navigate non-convex landscapes efficiently. It extends the **Perturbed Accelerated Gradient Descent (PAGD)** algorithm proposed by [Jin et al. (2018)](https://proceedings.mlr.press/v75/jin18a/jin18a.pdf) by integrating the RMSProp-style adaptive learning rate mechanism of AMSGrad by [Reddi et al. (2019)](https://arxiv.org/pdf/1904.09237).
 
 
 > [!NOTE]
