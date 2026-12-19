@@ -61,7 +61,8 @@ This combination allows PAGDA to escape saddle points efficiently (via perturbat
 
 ## ⚙️ Hyperparameters & Configuration
 
-`PAGDA` has several hyperparameters to control the interaction between Nesterov acceleration, adaptive learning rate, and the saddle-point escape mechanism. [[source]](https://github.com/Ariestootl/PAGDA/blob/main/Optimizers/PAGDA.py)
+>[!IMPORTANTE]
+> `PAGDA` has several hyperparameters to control the interaction between Nesterov acceleration, adaptive learning rate, and the saddle-point escape mechanism. [[source]](https://github.com/Ariestootl/PAGDA/blob/main/Optimizers/PAGDA.py)
 
 **Example Usage:**
 ```python
