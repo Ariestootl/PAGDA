@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+- family-names: "De Los Santos"
+  given-names: "Jose Aries"
+  orcid: "https://orcid.org/0009-0002-2328-8257"
+- family-names: "Mendoza"
+  given-names: "Renier"
+  orcid: "https://orcid.org/0000-0003-3507-0327"
+- family-names: "Mohammad"
+  given-names: "Rhudaina"
+  orcid: "https://orcid.org/0000-0002-9803-4350"
+title: "Perturbed Accelerated Gradient Descent with Adaptive learning rate (PAGDA): Formulation and applications in deep learning"
+version: 1.0.0
+url: "https://github.com/Ariestootl/PAGDA"
